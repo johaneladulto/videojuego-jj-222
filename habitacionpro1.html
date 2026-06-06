@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria de Jugador</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+#escena{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    background:url("habitacion.png") center center no-repeat;
+    background-size:cover;
+}
+
+/* Puntos interactivos */
+.punto{
+position:absolute;
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+background:rgba(255,255,255,0.15);
+border:2px solid rgba(255,255,255,0.4);
+transition:0.3s;
+}
+
+.punto:hover{
+transform:scale(1.2);
+background:rgba(0,255,255,0.5);
+}
+
+/* Ventana de texto */
+#mensaje{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:80%;
+padding:20px;
+background:rgba(0,0,0,0.85);
+border:2px solid cyan;
+color:white;
+font-size:20px;
+text-align:center;
+display:none;
+backdrop-filter:blur(10px);
+}
+
+.titulo{
+color:cyan;
+font-size:24px;
+margin-bottom:10px;
+}
+
+#btnSiguiente{
+    position:absolute;
+    right:30px;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:70px;
+    height:70px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(0,0,0,0.8);
+    color:cyan;
+
+    font-size:32px;
+    cursor:pointer;
+
+    border:2px solid cyan;
+    box-shadow:0 0 15px cyan;
+
+    transition:0.3s;
+}
+
+#btnSiguiente:hover{
+    transform:translateY(-50%) scale(1.1);
+    box-shadow:0 0 30px cyan;
+    background:rgba(0,255,255,0.2);
+}
+</style>
+</head>
+<body>
+
+<div id="escena">
+
+<!-- Monitor -->
+<div class="punto"
+style="top:160px; left:1500px; opacity:1;"
+onclick="mostrar('patineta','Adoro montar en patineta; a lo largo de los años he aprendido muchos trucos. Estoy orgulloso de mí.')">
+</div>
+
+<!-- Silla -->
+<div class="punto"
+style="top:340px; left:500px; opacity:1;"
+onclick="mostrar('pared','Esta pared me trae el recuerdo de cuando nos mudamos y la diseñé con mi padre; ahora solo somos yo y mamá.')">
+</div>
+
+<!-- Patineta -->
+<div class="punto"
+style="top:180px; left:1030px; opacity:1;"
+onclick="mostrar('setup gamer','Este es el lugar donde paso la mayoría del tiempo, ya sea estudiando o jugando con mis amigos.')">
+</div>
+
+<!-- Cama -->
+<div class="punto"
+style="top:720px; left:1760px; opacity:1;"
+onclick="mostrar('cama','Qué buena cama tengo; en verdad es muy cómoda.')">
+</div>
+
+<!-- Luces -->
+<div class="punto"
+style="top:130px; left:1250px; opacity:1;"
+onclick="mostrar('comics','Me encantan los cómics de Marvel, especialmente los del Hombre Araña; de pequeño siempre jugaba que era él.')">
+</div>
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+</script>
+
+<button id="btnSiguiente" onclick="window.location.href='pagina 2.html'">
+➜
+</button>
+
+
+<audio id="hoverSound" src="iu11.mp3" preload="auto"></audio>
+<audio id="clickSound" src="iu22.mp3" preload="auto"></audio>
+
+<script>
+
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+document.getElementById("clickSound").currentTime = 0;
+document.getElementById("clickSound").play();
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+
+// Sonido al pasar el mouse
+document.querySelectorAll(".punto").forEach(punto => {
+
+punto.addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+});
+
+// Sonido botón siguiente
+document.getElementById("btnSiguiente").addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+document.getElementById("btnSiguiente").addEventListener("click", () => {
+
+const sonido = document.getElementById("clickSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+</script>
+
+<audio id="bg-music" autoplay loop>
+  <source src="scizzie - aquatic ambience.mp3" type="audio/mp3">
+</audio>
+<script>
+
+window.addEventListener("click", () => {
+
+  const music =
+  document.getElementById("bg-music");
+
+  music.volume = 0.20;
+
+  music.play();
+
+}, { once:true });
+
+</script>
+
+
+
+</body>
+</html> 

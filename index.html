@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW GAME</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100vw;
+    height:100vh;
+    background:black;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+}
+
+#menu{
+    text-align:center;
+}
+
+h1{
+    color:cyan;
+    font-size:100px;
+    letter-spacing:10px;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 80px cyan;
+
+    margin-bottom:50px;
+}
+
+button{
+    padding:20px 60px;
+    font-size:30px;
+
+    background:black;
+    color:cyan;
+
+    border:2px solid cyan;
+    border-radius:10px;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px cyan;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px cyan;
+}
+
+</style>
+</head>
+<body>
+
+<div id="menu">
+
+    <h1>NEW GAME</h1>
+
+    <button id="playBtn">
+        INICIAR
+    </button>
+
+</div>
+
+<audio id="hoverSound" src="iu11.mp3"></audio>
+<audio id="clickSound" src="iu22.mp3"></audio>
+<audio id="bgMusic" src="scizzie - aquatic ambience.mp3" loop></audio>
+
+<script>
+
+const btn = document.getElementById("playBtn");
+
+btn.addEventListener("mouseenter",()=>{
+
+    const s = document.getElementById("hoverSound");
+    s.currentTime = 0;
+    s.play();
+
+});
+
+btn.addEventListener("click",()=>{
+
+    const s = document.getElementById("clickSound");
+    s.currentTime = 0;
+    s.play();
+
+    setTimeout(()=>{
+
+        window.location.href = "habitacionpro1.html";
+
+    },500);
+
+});
+
+window.addEventListener("click",()=>{
+
+    const music = document.getElementById("bgMusic");
+
+    music.volume = 0.15;
+    music.play();
+
+},{once:true});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria de Jugador</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+#escena{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    background:url("papel.png") center center no-repeat;
+    background-size:cover;
+}
+
+/* Puntos interactivos */
+.punto{
+position:absolute;
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+background:rgba(255,255,255,0.15);
+border:2px solid rgba(255,255,255,0.4);
+transition:0.3s;
+}
+
+.punto:hover{
+transform:scale(1.2);
+background:rgba(0,255,255,0.5);
+}
+
+/* Ventana de texto */
+#mensaje{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:80%;
+padding:20px;
+background:rgba(0,0,0,0.85);
+border:2px solid cyan;
+color:white;
+font-size:20px;
+text-align:center;
+display:none;
+backdrop-filter:blur(10px);
+}
+
+.titulo{
+color:cyan;
+font-size:24px;
+margin-bottom:10px;
+}
+
+
+#btnSiguiente:hover{
+    transform:translateY(-50%) scale(1.1);
+    box-shadow:0 0 30px cyan;
+    background:rgba(0,255,255,0.2);
+}
+
+
+</style>
+</head>
+<body>
+
+<div id="escena">
+
+<!-- Cama -->
+<div class="punto"
+style="top:520px; left:530px; opacity:1; width:120px; height:120px;"
+onclick="mostrar('yo','¿Un código para qué será? ¿Y esas letras tan raras, qué significan, slamel chagua trucaclichotubotum glosurati pocoyo?')">
+</div>
+
+
+<div class="punto"
+id="puntoColeccion"
+style="top:550px; left:910px; opacity:1;"
+onclick="
+document.getElementById('coleccionSound').play();
+
+setTimeout(() => {
+    window.location.href='habi mama satan.html';
+}, 500);
+">
+</div>
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+</script>
+
+<button id="btnSiguiente" onclick="window.location.href='habi mama satan.html'">
+➜
+</button>
+
+
+<audio id="hoverSound" src="iu11.mp3" preload="auto"></audio>
+<audio id="clickSound" src="iu22.mp3" preload="auto"></audio>
+
+<script>
+
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+document.getElementById("clickSound").currentTime = 0;
+document.getElementById("clickSound").play();
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+
+// Sonido al pasar el mouse
+document.querySelectorAll(".punto").forEach(punto => {
+
+punto.addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+});
+
+// Sonido botón siguiente
+document.getElementById("btnSiguiente").addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+document.getElementById("btnSiguiente").addEventListener("click", () => {
+
+const sonido = document.getElementById("clickSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+</script>
+
+<audio id="bg-music" autoplay loop>
+  <source src="scizzie - aquatic ambience.mp3" type="audio/mp3">
+</audio>
+<script>
+
+window.addEventListener("click", () => {
+
+  const music =
+  document.getElementById("bg-music");
+
+  music.volume = 0.20;
+
+  music.play();
+
+}, { once:true });
+
+</script>
+
+</script>
+
+
+<!-- Botón superior centrado -->
+<button id="btnArriba" onclick="window.location.href='pasillo casa 1.html'">
+➜
+</button>
+
+<script>
+    document.getElementById("btnArriba").addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+document.getElementById("btnArriba").addEventListener("click", () => {
+
+const sonido = document.getElementById("clickSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+</script>
+
+
+<audio id="coleccionSound" src="iu2.mp3" preload="auto"></audio>
+
+</body>
+</html> 

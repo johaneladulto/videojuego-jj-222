@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria de Jugador</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+#escena{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    background:url("mama diabolica.png") center center no-repeat;
+    background-size:cover;
+}
+
+/* Puntos interactivos */
+.punto{
+position:absolute;
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+background:rgba(255,255,255,0.15);
+border:2px solid rgba(255,255,255,0.4);
+transition:0.3s;
+}
+
+.punto:hover{
+transform:scale(1.2);
+background:rgba(0,255,255,0.5);
+}
+
+/* Ventana de texto */
+#mensaje{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:80%;
+padding:20px;
+background:rgba(0,0,0,0.85);
+border:2px solid cyan;
+color:white;
+font-size:20px;
+text-align:center;
+display:none;
+backdrop-filter:blur(10px);
+}
+
+.titulo{
+color:cyan;
+font-size:24px;
+margin-bottom:10px;
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<div id="escena">
+
+
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+</script>
+
+<button id="btnSiguiente" onclick="window.location.href='pagina 2.html'">
+➜
+</button>
+
+
+<audio id="hoverSound" src="iu11.mp3" preload="auto"></audio>
+<audio id="clickSound" src="iu22.mp3" preload="auto"></audio>
+
+<script>
+
+function mostrar(titulo,texto){
+
+const caja = document.getElementById("mensaje");
+
+document.getElementById("clickSound").currentTime = 0;
+document.getElementById("clickSound").play();
+
+caja.style.display = "block";
+
+caja.innerHTML = `
+<div class="titulo">${titulo}</div>
+${texto}
+`;
+
+}
+
+// Sonido al pasar el mouse
+document.querySelectorAll(".punto").forEach(punto => {
+
+punto.addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+});
+
+// Sonido botón siguiente
+document.getElementById("btnSiguiente").addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+document.getElementById("btnSiguiente").addEventListener("click", () => {
+
+const sonido = document.getElementById("clickSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+</script>
+
+<audio id="bg-music" autoplay loop>
+  <source src="Fundo Tema de Terroechomp3" type="audio/mp3">
+</audio>
+<script>
+
+window.addEventListener("click", () => {
+
+  const music =
+  document.getElementById("bg-music");
+
+  music.volume = 0.20;
+
+  music.play();
+
+}, { once:true });
+
+</script>
+
+</script>
+
+
+<!-- Botón superior centrado -->
+<button id="btnArriba" onclick="window.location.href='pfinal.html'">
+➜
+</button>
+
+<script>
+    document.getElementById("btnArriba").addEventListener("mouseenter", () => {
+
+const sonido = document.getElementById("hoverSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+
+document.getElementById("btnArriba").addEventListener("click", () => {
+
+const sonido = document.getElementById("clickSound");
+
+sonido.currentTime = 0;
+sonido.play();
+
+});
+</script>
+
+
+
+<audio id="screamSound" preload="auto">
+    <source src="freesound_community-squeaky-jumpscare-2-102254.mp3" type="audio/mp3">
+</audio>
+<script>
+window.addEventListener("load", () => {
+
+    const grito = document.getElementById("screamSound");
+
+    grito.volume = 1.0; // volumen máximo
+
+    grito.play().catch(() => {
+
+        // Si el navegador bloquea el autoplay,
+        // se reproducirá en el primer clic.
+
+        document.addEventListener("click", () => {
+            grito.play();
+        }, { once:true });
+
+    });
+
+});
+</script>
+
+
+<style>
+.flash{
+    animation:susto 0.2s linear 6;
+}
+
+@keyframes susto{
+    0%{filter:brightness(100%);}
+    50%{filter:brightness(400%);}
+    100%{filter:brightness(100%);}
+}
+</style>
+
+<script>
+window.addEventListener("load", () => {
+
+    document.body.classList.add("flash");
+
+    const grito = document.getElementById("screamSound");
+    grito.volume = 1.0;
+    grito.play().catch(()=>{});
+
+});
+</script>
+</body>
+</html> 
